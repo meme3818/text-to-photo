@@ -1,0 +1,13 @@
+# Stable Diffusion v1.5 复现项目依赖
+# 建议使用 Python 3.10 + CUDA 11.8/12.x 环境
+torch>=2.0.0
+torchvision>=0.15.0
+diffusers>=0.27.0
+transformers>=4.38.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+huggingface-hub>=0.20.0
+Pillow>=10.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+modelscope>=1.9.0

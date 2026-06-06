@@ -1,0 +1,24 @@
+# SD v1.5 推理配置
+# PyCharm 直接运行 generate.py 时，主要改 generation 段即可
+
+model:
+  id: stable-diffusion-v1-5/stable-diffusion-v1-5
+  local_path: ./models/sd-v1-5
+
+generation:
+  # 从 prompts/poetry_prompts.csv 选诗，填诗名（如 静夜思）或序号（0~9）
+  poem: 静夜思
+  poem_index: null          # 与 poem 二选一；填数字则优先用序号
+  # 不使用 CSV 时可留空 poem，改填下方 prompt
+  prompt: ""
+  seed: -1                    # 正整数=固定结果； -1=每次随机
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  width: 512
+  height: 512
+  negative_prompt: low quality, blurry, distorted, watermark, text, ugly, bad anatomy
+
+low_vram: true              # 6GB 显卡保持 true
+
+output:
+  dir: outputs

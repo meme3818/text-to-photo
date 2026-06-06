@@ -1,0 +1,61 @@
+# 项目二配置
+
+model:
+  id: stable-diffusion-v1-5/stable-diffusion-v1-5
+  local_path: ../project1_reproduce/models/sd-v1-5
+  fallback_local_path: ./models/sd-v1-5
+
+datasets:
+  ink_wash:
+    format: csv
+    metadata: data/ink_wash/metadata.csv
+    image_root: data/ink_wash/images
+    caption_column: caption
+    image_column: image_path
+  realistic:
+    format: parquet
+    metadata: data/realistic/metadata.parquet
+    image_root: data/realistic/images
+    caption_column: caption
+    image_column: image_path
+
+training:
+  dataset: ink_wash
+  output_dir: outputs/checkpoints/ink_wash_lora_real
+  resolution: 512
+  train_batch_size: 1
+  gradient_accumulation_steps: 4
+  max_train_steps: 1500
+  learning_rate: 1.0e-4
+  lr_scheduler: cosine
+  lr_warmup_steps: 100
+  mixed_precision: fp16
+  gradient_checkpointing: true
+  seed: 42
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  train_text_encoder: false
+  instance_prompt: "Chinese ink wash painting, shuimo style"
+  validation_prompt: "Chinese ink wash painting, misty mountains, rice paper texture"
+  validation_steps: 300
+
+generation:
+  poem: 静夜思
+  poem_index: null
+  prompt: ""
+  seed: 42
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  width: 512
+  height: 512
+  negative_prompt: low quality, blurry, distorted, watermark, text, ugly, bad anatomy
+  lora_path: outputs/checkpoints/ink_wash_lora_real/lora_final
+  lora_scale: 1.0
+
+low_vram: true
+
+output:
+  dir: outputs
+  comparison_dir: outputs/comparison
+  sweep_dir: outputs/sweeps
